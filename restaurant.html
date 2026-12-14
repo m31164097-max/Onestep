@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="restaurant.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#d9142b"><title>Onestep Restaurant</title>
+<meta name="claude:search" content="Onestep is a red and white food ordering app prototype, like a mini Zomato. Customers browse restaurants, add dishes to a cart and place orders. An admin panel manages orders, restaurants, menus and app settings.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+:root{--p:#d9142b;--bg:#f6f4f4;--card:#fff;--tx:#201416;--mu:#776769;--ln:#eadfe0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171011;--card:#241a1c;--tx:#f8eeef;--mu:#b9a5a8;--ln:#3b2b2e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171011;--card:#241a1c;--tx:#f8eeef;--mu:#b9a5a8;--ln:#3b2b2e;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
+.w{max-width:560px;margin:auto;padding:0 14px 110px}
+header{background:var(--p);color:#fff;padding:18px 14px 20px;border-radius:0 0 24px 24px;margin:0 -14px 14px}
+h1{font-size:34px;font-style:italic;font-weight:900;letter-spacing:-1.5px}
+h2{font-size:19px;margin:16px 0 8px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;margin:4px 0}
+button,.btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+button.o{background:transparent;color:var(--p);border:1px solid var(--p)}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
+.r{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.em{font-size:40px;background:color-mix(in srgb,var(--p) 12%,transparent);border-radius:12px;width:68px;height:68px;display:grid;place-items:center;flex:none}
+.g{flex:1;min-width:0}.mu{color:var(--mu);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.chips button{white-space:nowrap}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:140px;background:none;color:var(--mu)}nav button.on{color:var(--p)}
+#msg{position:fixed;bottom:80px;left:14px;right:14px;max-width:420px;margin:auto;background:#201416;color:#fff;padding:11px;border-radius:10px;text-align:center;display:none}
+#splash{position:fixed;inset:0;z-index:20;background:var(--p);color:#fff;display:grid;place-content:center;justify-items:center;gap:12px;animation:bye .5s 2.1s forwards}
+#splash svg{width:120px;animation:drop .9s cubic-bezier(.3,1.6,.5,1) both}
+#splash b{font:italic 900 46px system-ui;letter-spacing:-2px;animation:up .6s .7s both}
+#splash span{animation:up .6s 1.1s both}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@keyframes drop{from{transform:translateY(-60vh) rotate(-25deg)}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.in>*{animation:up .4s both}
+.logo{display:flex;gap:8px;align-items:center}.logo svg{width:40px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(120deg,var(--p),#5c0610);color:#fff;border-radius:18px;padding:18px;margin:10px 0;font-size:19px;font-weight:800}
+.hero i{font-size:56px;font-style:normal;animation:float 2s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px) rotate(8deg)}}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:4px 0}
+.cats button{background:none;color:var(--tx);padding:0;flex:none;width:72px;font-size:12px}
+.cats i{display:grid;place-items:center;width:66px;height:66px;margin:auto;border-radius:50%;background:var(--card);border:2px solid var(--ln);font:normal 34px system-ui}
+.cats .on i{border-color:var(--p);transform:scale(1.08)}
+.card{background:var(--card);border-radius:18px;overflow:hidden;margin:14px 0;box-shadow:0 6px 18px #0002;cursor:pointer;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.cover{height:130px;display:grid;place-items:center;font-size:70px;background:radial-gradient(circle,#fff3 30%,transparent 31%),linear-gradient(135deg,var(--p),#ff8a65)}
+.card .r{padding:12px}
+.rate{background:#1b7f3b;color:#fff;border-radius:8px;padding:4px 8px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+#bar button{position:fixed;left:14px;right:14px;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-width:532px;margin:auto;padding:14px;box-shadow:0 8px 20px #0004;animation:up .3s}
+.steps{display:flex;margin:12px 0;text-align:center;font-size:11px;color:var(--mu)}
+.steps span{flex:1;border-top:5px solid var(--ln);padding-top:5px}
+.steps .done{border-color:#1b7f3b;color:var(--tx)}
+.steps .now{font-weight:800;animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.45}}
+button:active{transform:scale(.92)}
+body,button,.btn,input,select,textarea{font-family:Poppins,system-ui,sans-serif}
+.cover{height:175px;position:relative;overflow:hidden;background:#3a1d14}
+.cover svg{display:block}
+.tag{position:absolute;left:0;bottom:12px;background:#1f5fd6;color:#fff;font:600 12px Poppins,system-ui;padding:5px 12px;border-radius:0 8px 8px 0}
+.thumb{width:92px;height:92px;border-radius:16px;overflow:hidden;flex:none;object-fit:cover}
+header input{border:0;padding:14px;border-radius:14px;margin-top:12px;box-shadow:0 6px 16px #0003}
+#slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#slides .hero{flex:0 0 100%;scroll-snap-align:start;min-height:120px}
+.spin{width:100%;padding:15px;margin:8px 0;font-size:16px;background:linear-gradient(100deg,var(--p),#ff7043,var(--p));background-size:200%;animation:shine 2s linear infinite}
+@keyframes shine{to{background-position:200%}}
+#pop:not(:empty){position:fixed;inset:0;z-index:15;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;animation:up .3s}
+.plate{height:175px;border-radius:18px;overflow:hidden}.plate img{width:100%;height:100%;object-fit:cover}
+.fly{position:fixed;z-index:30;font-size:28px;pointer-events:none}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:4px 0 10px}
+.dish{flex:0 0 150px;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 5px 14px #0002;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.dish .ph{height:100px;border-radius:12px;overflow:hidden}.dish img{width:100%;height:100%;object-fit:cover}.dish b{flex:1}
+.card{position:relative}.card .heart{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;background:#fff;color:#d9142b;padding:0;font-size:22px}
+.meter{height:7px;border-radius:9px;background:var(--ln);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:#1b7f3b}
+.tick{width:90px;height:90px;border-radius:50%;background:#1b7f3b;color:#fff;font-size:50px;display:grid;place-items:center;margin:auto;animation:zoom .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes zoom{from{transform:scale(0)}}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#fx i,.full i{position:absolute;top:100%;opacity:.35;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-130vh) rotate(360deg)}}
+.box{background:color-mix(in srgb,var(--card) 85%,transparent)}
+#login:not(:empty){position:fixed;inset:0;z-index:18;background:var(--bg);overflow:auto;display:grid;align-content:center;padding:24px;text-align:center}
+#login>div{width:100%;max-width:380px;margin:auto}#login button{width:100%;margin-top:8px}
+.big{width:180px;height:180px;margin:auto;animation:turn 7s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.full{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);display:grid;align-content:center;padding:24px;text-align:center}
+.full>*:not(i){position:relative}
+.road{overflow:hidden;font-size:44px;border-bottom:3px dashed var(--p);margin:18px 0}.road span{display:inline-block;animation:drive 3s linear infinite}
+@keyframes drive{from{transform:translateX(60vw)}to{transform:translateX(-60vw)}}
+#msg{z-index:40}
+@media(prefers-reduced-motion:reduce){#fx,.full i{display:none}}
+.gang{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle,var(--p),#3d0509);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#face{width:min(92vw,400px)}#face svg{width:100%;display:block;animation:close .8s cubic-bezier(.2,1.3,.5,1) both}
+@keyframes close{from{transform:translateX(var(--x)) rotate(var(--a)) scale(.3);opacity:0}to{transform:rotate(calc(var(--a) / 3)) scale(1.08)}}
+#say{background:#fff;color:#201416;border-radius:22px;padding:12px 22px;font-size:20px;font-weight:600;font-style:italic}
+.gang button{background:#fff;color:var(--p)}
+nav:empty{display:none}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div><div id="login"></div><div id="splash"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C30 4 15 19 15 38c0 24 35 58 35 58s35-34 35-58C85 19 70 4 50 4z" fill="#fff"/><path d="M37 22v14a6 6 0 0 0 4 5v23h6V41a6 6 0 0 0 4-5V22h-3v12h-2.5V22h-3v12H40V22zM62 22c-6 3-8 10-8 22h6v20h6V22z" fill="var(--p)"/></svg><b id="sn"></b><span id="st"></span></div>
+<div class="w in" id="app"></div><nav id="nav"></nav><div id="bar"></div><div id="pop"></div><div id="msg" role="status"></div>
+<script>
+const KEY='onestep_v1';
+const DEF={set:{name:'Onestep',tag:'Great food, one step away',color:'#d9142b',banner:'Get ₹50 off above ₹199 with code ONE50',fee:30,free:399,gst:5,coupon:'ONE50',off:50,min:199,upi:'',phone:'',pin:'1234',open:'yes'},
+rest:[{id:1,n:'Gajner Dhaba',e:'🍛',c:'North Indian',t:30,r:4.4},{id:2,n:'Pizza Point',e:'🍕',c:'Pizza',t:35,r:4.2},{id:3,n:'Mithai Ghar',e:'🍬',c:'Sweets',t:20,r:4.6}],
+items:[[1,'Paneer Butter Masala',180,1],[1,'Dal Tadka',120,1],[1,'Chicken Curry',220,0],[1,'Butter Roti',15,1],[2,'Margherita Pizza',149,1],[2,'Veg Loaded Pizza',229,1],[2,'Chicken Pizza',269,0],[3,'Gulab Jamun (4 pc)',60,1],[3,'Rasmalai (2 pc)',80,1]].map((a,i)=>({id:10+i,rid:a[0],n:a[1],p:a[2],v:a[3]})),
+orders:[],cart:{}};
+let D=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)D=s}catch(e){}
+if(D.set.tag=='Ek step me khana ghar par')D.set.tag=DEF.set.tag;if(D.set.banner.startsWith('ONE50 code se'))D.set.banner=DEF.set.banner;
+let img='';
+function pic(f,cb){if(!f)return;const rd=new FileReader;rd.onload=()=>{const i=new Image;i.onload=()=>{const s=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);if(!cb)return toast('Photo ready');cb(img)};i.onerror=()=>toast('This photo could not be read');i.src=rd.result};rd.readAsDataURL(f)}
+const dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+function art(t,e){let g;const many=(a,r,f)=>a.map(p=>dot(p[0],p[1],r,f)).join('');
+if(/pizza/i.test(t))g=dot(160,80,72,'#c97b2c')+dot(160,80,62,'#ffd35a')+many([[135,55],[185,62],[150,100],[190,105],[122,88],[165,75]],10,'#c62828')+many([[160,45],[140,78],[180,85],[165,122],[205,78]],5,'#2e7d32');
+else if(/sweet|jamun|malai|mithai/i.test(t))g=dot(160,80,72,'#f4efe6')+dot(160,80,58,'#e8b85c')+many([[138,66],[184,70],[158,108]],23,'#7a3410')+many([[131,59],[177,63],[151,101]],6,'#c4763f')+many([[142,70],[188,75],[163,112]],4,'#7cb342');
+else if(/roti|naan/i.test(t))g=dot(150,86,66,'#c98f45')+dot(167,76,66,'#ebc073')+many([[140,55],[185,60],[160,90],[195,95],[145,105]],8,'#a9662b');
+else if(/indian|paneer|dal|curry|chicken|masala/i.test(t))g=dot(160,80,74,'#f4efe6')+dot(160,80,62,'#8e2c12')+dot(160,80,55,'#e8701a')+[[128,62],[168,52],[145,95],[182,88]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="22" height="20" rx="5" fill="#ffe0a3"/>`).join('')+'<path d="M125 90q20 35 55 18t20-35" fill="none" stroke="#fff5e0" stroke-width="4"/>'+many([[160,82],[172,75],[166,90]],7,'#2e7d32');
+else g=dot(160,80,66,'#f4efe6')+`<text x="160" y="104" font-size="70" text-anchor="middle">${h(e)}</text>`;
+return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">${g}</svg>`}
+const cover=r=>`<div class="cover">${r.img?`<img src="${r.img}" alt="" style="width:100%;height:100%;object-fit:cover">`:art(r.n+' '+r.c,r.e)}${+S().off?`<span class="tag">₹${+S().off} OFF above ₹${+S().min}</span>`:''}</div>`;
+const inp=(id,l,t)=>`<input id="${id}" placeholder="${l}" aria-label="${l}" type="${t||'text'}">`;
+const file=`<label class="mu">Photo (optional)<input type="file" accept="image/*" onchange="pic(this.files[0])"></label>`;
+function addRest(){const n=$('rn').value.trim();if(!n)return toast('Enter the restaurant name');D.rest.push({id:Date.now(),n,e:$('re').value.trim()||'🍽️',c:$('rc').value.trim()||'Other',t:+$('rt').value||30,r:Math.min(5,+$('rr').value||4),img});save();draw();toast('Restaurant added')}
+function addDish(){const n=$('dn').value.trim(),p=+$('dp').value;if(!D.rest.some(r=>r.id==rid))return toast('Add a restaurant first');if(!n||!(p>0))return toast('Enter dish name and price');D.items.push({id:Date.now(),rid,n,p,d:$('dd').value.trim(),v:+$('dv').value,img});save();draw();toast('Dish added')}
+let view='shop',rid=0,q='',cat='All',veg=false,auth=false,tab='orders',code='';
+const $=i=>document.getElementById(i),S=()=>D.set;
+const h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){setTimeout(()=>toast('Could not save. Storage may be full'),50)}};
+function toast(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(m.x);m.x=setTimeout(()=>m.style.display='none',2500)}
+let flt='';const LOGO=document.querySelector('#splash svg').innerHTML;
+function go(v,r,back){if(!back)try{history.pushState({v,r:r||rid},'')}catch(e){}view=v;if(r)rid=r;draw();const a=$('app');a.classList.remove('in');void a.offsetWidth;a.classList.add('in');scrollTo(0,0)}
+function fly(){const b=window.event&&window.event.target;if(!b||!b.getBoundingClientRect||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=b.getBoundingClientRect(),d=document.createElement('div');d.className='fly';d.textContent='🍗';d.textContent='🛍️';d.style.left=r.left+'px';d.style.top=r.top+'px';document.body.append(d);d.animate([{},{transform:`translate(${innerWidth/2-r.left}px,${innerHeight-90-r.top}px) scale(.3) rotate(360deg)`}],{duration:600,easing:'ease-in'}).onfinish=()=>d.remove()}
+function surprise(){const a=D.items.filter(i=>!i.out&&(!veg||i.v)),p=$('pop');if(!a.length)return toast('No dishes yet');let k=0;clearInterval(p.t);p.innerHTML='<div class="sheet"></div>';const show=done=>{const i=a[Math.random()*a.length|0],r=D.rest.find(x=>x.id==i.rid)||{};p.firstChild.innerHTML=`<div class="plate">${i.img?`<img src="${i.img}" alt="">`:art(i.n,r.e)}</div><h2>${h(i.n)}</h2><p class="mu">${h(r.n||'')}, ₹${i.p}</p>`+(done?`<button onclick="$('pop').innerHTML='';add(${i.id},1)">Add to cart</button> <button class="o" onclick="surprise()">Spin again</button> <button class="o" onclick="$('pop').innerHTML=''">Close</button>`:'<p>Picking your meal…</p>')};show(false);p.t=setInterval(()=>{const done=++k>=10;if(done)clearInterval(p.t);show(done)},130)}
+setInterval(()=>{const s=$('slides');if(s&&!matchMedia('(prefers-reduced-motion:reduce)').matches)s.scrollTo({left:(Math.round(s.scrollLeft/s.clientWidth)+1)%3*s.clientWidth,behavior:'smooth'})},3500);
+function popular(){const c=i=>D.orders.reduce((a,o)=>a+((o.cart||{})[i.id]||0),0);return D.items.filter(i=>!i.out).sort((a,b)=>c(b)-c(a)).slice(0,6).map(i=>{const r=D.rest.find(x=>x.id==i.rid)||{};return`<div class="dish"><div class="ph">${i.img?`<img src="${i.img}" alt="">`:art(i.n,r.e)}</div><b>${h(i.n)}</b><span class="mu">${h(r.n||'')}, ₹${i.p}</span>${qty(i.id)}</div>`}).join('')}
+function fav(id){const f=D.fav||[];D.fav=f.includes(id)?f.filter(x=>x!=id):[...f,id];save();draw()}
+function newCart(id){$('pop').innerHTML=`<div class="sheet"><h2>Start a new cart?</h2><p class="mu">Your cart has dishes from another restaurant.</p><button onclick="D.cart={};$('pop').innerHTML='';add(${id},1)">Start new cart</button> <button class="o" onclick="$('pop').innerHTML=''">Keep my cart</button></div>`}
+function keep(k,v){D.me={...D.me,[k]:v};save()}
+function field2(tag,k,l,t){const v=h((D.me||{})[k]||''),a=`id="${k}" placeholder="${l}" aria-label="${l}" oninput="keep('${k}',this.value)"`;return tag=='textarea'?`<textarea ${a}>${v}</textarea>`:`<input ${a} type="${t||'text'}" value="${v}">`}
+const freebar=b=>`<div class="box">${b.sub>=S().free?'🎉 You got free delivery':`Add ₹${S().free-b.sub} more for free delivery`}<div class="meter"><i style="width:${Math.min(100,b.sub/S().free*100)}%"></i></div></div>`;
+function orderScreen(){const n=D.orders[0].items.replace(/^\d+× /,'').split(/[,.]/)[0];$('pop').innerHTML=`<div class="full">${rain(n)}<div class="big">${art(n,'🍽️')}</div><h2>Order placed</h2><p>Your ${h(n)} is waiting for the restaurant to accept.</p><div class="road"><span>🛵</span></div><button onclick="$('pop').innerHTML=''">Track order</button></div>`}
+function chibi(i){const C=['#2b2b45','#e84a5f','#f6b93b','#6c5ce7','#00a8a8','#8d5524','#ff7eb6','#3867d6','#aab4c8','#20bf6b'],c=C[i],skin=['#ffe0c7','#f2c29b','#d99a6c','#ffd3b0'][i%4],eye=C[(i+4)%10];
+const P=(d,f)=>`<path d="${d}" fill="${f}"/>`,L=d=>`<path d="${d}" fill="none" stroke="#2a1a1a" stroke-width="5" stroke-linecap="round"/>`;
+const E=x=>`<ellipse cx="${x}" cy="120" rx="15" ry="19" fill="#fff"/>`+dot(x,123,12,eye)+dot(x,124,6,'#111')+dot(x-4,117,4,'#fff')+L(`M${x-16} 105q16-10 32 0`);
+const bang=['M36 108L30 50L62 62L70 20L100 48L128 16L138 56L174 44L164 108L142 74L128 94L110 68L92 96L76 70L58 98Z','M36 125Q28 36 100 38Q172 36 164 125Q150 82 130 72Q100 102 52 88Q42 104 36 125Z','M38 115Q30 38 105 40Q172 40 163 108Q140 62 108 66Q90 102 38 115Z'][i%3];
+const extra=[P('M42 70L40 12L86 44Z',c)+P('M158 70L160 12L114 44Z',c),'<g fill="none" stroke="#333" stroke-width="4"><circle cx="75" cy="120" r="23"/><circle cx="125" cy="120" r="23"/><path d="M98 118h4"/></g>',P('M62 54Q30 18 72 18Q100-12 128 18Q170 18 138 54Z','#fff'),P('M140 45l32-20v40zM140 45l-32-20v40z','#ff4d6d'),'<path d="M36 115Q30 30 100 30T164 115" fill="none" stroke="#222" stroke-width="9"/><rect x="24" y="100" width="22" height="40" rx="9" fill="#222"/><rect x="154" y="100" width="22" height="40" rx="9" fill="#222"/>'][i%5];
+return `<svg viewBox="0 0 200 230" aria-hidden="true">${i%3==1?P('M36 100Q14 205 62 205H138Q186 205 164 100Z',c):''}${P('M36 230Q45 178 100 176Q155 178 164 230Z',C[(i+3)%10])}<ellipse cx="100" cy="115" rx="63" ry="68" fill="${skin}"/>${E(75)}${i%4==2?L('M111 122q14-14 28 0'):E(125)}<g fill="#ff7b8a" opacity=".5">${dot(58,146,10,'#ff7b8a')+dot(142,146,10,'#ff7b8a')}</g>${i%2?P('M86 150Q100 172 114 150Z','#8e2430'):L('M88 153q12 12 24 0')}${P(bang,c)}${extra}</svg>`}
+let gt=0;
+function endGang(){clearInterval(gt);try{speechSynthesis.cancel()}catch(e){}orderScreen()}
+function placed(){const m=S().gang||'first';if(m=='off'||(m=='first'&&D.seen))return orderScreen();D.seen=1;save();let i=0;$('pop').innerHTML='<div class="gang"><div id="say"></div><div id="face"></div><div id="num"></div><button onclick="endGang()">Skip</button></div>';const step=()=>{if(i>9)return endGang();$('face').innerHTML=chibi(i);const s=$('face').firstChild.style;s.setProperty('--x',i%2?'80vw':'-80vw');s.setProperty('--a',i%2?'24deg':'-24deg');$('say').textContent=['Psst… good choice!','Mmm, good choice…','Ooh, good choice!'][i%3];$('num').textContent=(i+1)+' / 10';try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Good choice');u.lang='en-IN';u.volume=.4;u.rate=.75;u.pitch=.8+i*.1;speechSynthesis.speak(u)}catch(e){}i++};clearInterval(gt);step();gt=setInterval(step,1100)}
+const mine=()=>D.orders.filter(o=>D.user?(o.u==D.user||(!o.u&&o.ph==D.user)):!o.u);
+function cancel(b,id){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to cancel';return}if(find(id).st=='Placed')setSt(id,'Cancelled');else{toast('The restaurant already accepted it');draw()}}
+function rate(id,n){find(id).stars=n;save();draw()}
+function addr(k){const m={...D.me};m['ad_'+(m.lbl||'Home')]=m.ad||'';m.lbl=k;m.ad=m['ad_'+k]||'';D.me=m;save();draw()}
+function ring(){try{const a=new AudioContext,o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.7)}catch(e){}}
+function report(){const t=new Date().setHours(0,0,0,0);return[['Today',t],['Last 7 days',t-6*864e5]].map(x=>{const a=D.orders.filter(o=>o.st=='Delivered'&&o.at>=x[1]),s=a.reduce((n,o)=>n+o.total,0),r=a.filter(o=>o.stars);return`<div class="box"><b>${x[0]}</b><div>${a.length} delivered, ₹${s} sales, ₹${Math.round(s*(+S().comm||0)/100)} commission</div><div class="mu">${r.length?'Rating '+(r.reduce((n,o)=>n+o.stars,0)/r.length).toFixed(1)+' ★':'No ratings yet'}</div></div>`}).join('')}
+let last=0,otp='',mob='';
+const rain=n=>Array.from({length:9},(_,i)=>`<i style="left:${i*31%88}%;width:${48+i*17%40}px;height:${48+i*17%40}px;animation-duration:${6+i%4*2}s;animation-delay:${-i*1.4}s">${art(n,'🍽️')}</i>`).join('');
+function fx(){let n='';const l=lines(),o=mine()[0],e=$('fx');if(view=='cart'&&l.length)n=(l.find(x=>x.it.id==last)||l[0]).it.n;if(view=='orders'&&o&&!['Delivered','Cancelled'].includes(o.st))n=o.items.replace(/^\d+× /,'').split(/[,.]/)[0];if(e.dataset.n!==n){e.dataset.n=n;e.innerHTML=n?rain(n):''}}
+function showLogin(){$('login').innerHTML=`<div><div class="big">${art('pizza')}</div><h2>Log in to ${h(S().name)}</h2><input id="lm" type="tel" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number"><button onclick="sendOtp()">Continue</button><button class="o" onclick="$('login').innerHTML=''">Skip for now</button></div>`}
+function sendOtp(){mob=$('lm').value.trim();if(!/^[6-9]\d{9}$/.test(mob))return toast('Enter a valid 10-digit mobile number');otp=String(Math.floor(1000+Math.random()*9000));$('login').innerHTML=`<div><h2>Enter OTP</h2><p class="mu">Demo mode: no SMS is sent. Your OTP is <b>${otp}</b></p><input id="lo" inputmode="numeric" maxlength="4" placeholder="4-digit OTP" aria-label="OTP"><button onclick="verify()">Verify and log in</button><button class="o" onclick="showLogin()">Change number</button></div>`}
+function verify(){if($('lo').value!=otp)return toast('Wrong OTP');D.user=mob;D.me={...D.me,ph:mob};save();$('login').innerHTML='';draw();toast('Logged in')}
+function logout(){delete D.user;D.me={};D.cart={};code='';save();draw();showLogin()}
+function add(id,d){if(d>0){const it=D.items.find(x=>x.id==id);if(!it||it.out)return toast('This dish is out of stock');if(lines().some(l=>l.it.rid!=it.rid))return newCart(id);fly();last=id}const n=(D.cart[id]||0)+d;if(n>0)D.cart[id]=n;else delete D.cart[id];save();draw()}
+const lines=()=>Object.entries(D.cart).map(([id,qt])=>({it:D.items.find(x=>x.id==id),qt})).filter(l=>l.it);
+function bill(){const sub=lines().reduce((a,l)=>a+l.it.p*l.qt,0),off=code&&code===S().coupon.toUpperCase()&&sub>=S().min?Math.min(+S().off,sub):0,fee=sub>=S().free?0:+S().fee,gst=Math.round((sub-off)*S().gst/100);return{sub,off,fee,gst,total:sub-off+fee+gst}}
+const qty=id=>D.cart[id]?`<div class="r"><button class="o" onclick="add(${id},-1)">−</button><b>${D.cart[id]}</b><button onclick="add(${id},1)">+</button></div>`:`<button class="o" onclick="add(${id},1)">Add</button>`;
+const head=(t,s)=>`<header><h1>${h(t)}</h1><div>${h(s)}</div></header>`;
+function list(){const x=q.toLowerCase();const a=D.rest.filter(r=>(cat=='All'||r.c==cat)&&(r.n+r.c+D.items.filter(i=>i.rid==r.id).map(i=>i.n)).toLowerCase().includes(x));
+return (x?D.items.filter(i=>i.n.toLowerCase().includes(x)).slice(0,6).map(i=>`<div class="box r" role="button" tabindex="0" onclick="go('menu',${i.rid})"><div class="g"><b>${h(i.n)}</b><div class="mu">₹${i.p}, ${h((D.rest.find(r=>r.id==i.rid)||{}).n||'')}</div></div><b>View</b></div>`).join(''):'')+a.filter(r=>!flt||(flt=='top'?r.r>=4.3:flt=='fav'?(D.fav||[]).includes(r.id):r.t<=30)).map(r=>`<div class="card" role="button" tabindex="0" onclick="go('menu',${r.id})" onkeydown="if(event.key=='Enter')this.click()">${cover(r)}<button class="heart" aria-label="Favourite" onkeydown="event.stopPropagation()" onclick="event.stopPropagation();fav(${r.id})">${(D.fav||[]).includes(r.id)?'♥':'♡'}</button><div class="r"><div class="g"><b>${h(r.n)}</b><div class="mu">${h(r.c)}, ${r.t} min</div></div><span class="rate">${r.r} ★</span></div></div>`).join('')||'<p class="box">No results. Try another name.</p>'}
+const V={
+home:()=>`<header><button style="float:right;background:#fff;color:var(--p)" onclick="D.user?logout():showLogin()">${D.user?'Log out':'Log in'}</button><div style="font-size:12px;margin-bottom:8px">📍 Deliver to <b>${h(S().area||'Gajner, Kanpur Dehat')}</b></div><div class="logo"><svg viewBox="0 0 100 100">${$('splash')?$('splash').querySelector('svg').innerHTML:LOGO}</svg><h1>${h(S().name)}</h1></div><div>${h(S().tag)}</div><input aria-label="Search" placeholder="🔍 Search for food or restaurants" value="${h(q)}" oninput="q=this.value;$('mid').hidden=!!q;$('list').innerHTML=list()"></header>`+(S().open=='yes'?'':'<p class="box"><b>We are not taking orders right now.</b></p>')+`<div id="mid" ${q?'hidden':''}><div id="slides"><div class="hero"><span>${h(S().banner)}</span><i>🍔</i></div><div class="hero"><span>Free delivery above ₹${+S().free}</span><i>🛵</i></div><div class="hero"><span>Fresh food from your local kitchens</span><i>🍛</i></div></div><button class="spin" onclick="surprise()">🎲 Can't decide? Surprise me</button><h2>What would you like to eat?</h2><div class="cats">${['All',...new Set(D.rest.map(r=>r.c))].map(c=>`<button class="${c==cat?'on':''}" data-c="${h(c)}" onclick="cat=this.dataset.c;draw()"><i>${h(c=='All'?'🍽️':D.rest.find(r=>r.c==c).e)}</i>${h(c)}</button>`).join('')}</div><div class="chips">${[['top','Rating 4.3+'],['fast','Under 30 min'],['fav','♥ Favourites']].map(f=>`<button class="${flt==f[0]?'':'o'}" onclick="flt=flt=='${f[0]}'?'':'${f[0]}';draw()">${f[1]}</button>`).join('')}</div><h2>Popular dishes</h2><div class="rail">${popular()}</div></div><h2>Restaurants near you</h2><div id="list">${list()}</div>`,
+menu:()=>{const r=D.rest.find(x=>x.id==rid);if(!r)return V.home();return `<div class="card">${cover(r)}<div class="r"><div class="g"><h2 style="margin:0">${h(r.n)}</h2><div class="mu">${h(r.c)}, ${r.t} min</div></div><span class="rate">${r.r} ★</span></div></div>`+`<div class="r"><button class="o" onclick="go('home')">Back</button><label><input type="checkbox" style="width:auto" ${veg?'checked':''} onchange="veg=this.checked;draw()"> Veg only</label></div>`+D.items.filter(i=>i.rid==rid&&(!veg||i.v)).map(i=>`<div class="box r">${i.img?`<img class="thumb" src="${i.img}" alt="">`:`<div class="thumb">${art(i.n,r.e)}</div>`}<div class="g">${i.v?'🟢':'🔴'} <b>${h(i.n)}</b><div>₹${i.p}</div><div class="mu">${h(i.d||'')}</div></div>${i.out?'<b class="mu">Out of stock</b>':qty(i.id)}</div>`).join('')},
+cart:()=>{if(!lines().length)return head('Cart','Your cart is empty')+'<button onclick="go(\'home\')">Browse food</button>';const b=bill();return head('Cart','Review your order')+lines().map(l=>`<div class="box r"><div class="g"><b>${h(l.it.n)}</b><div>₹${l.it.p*l.qt}</div></div>${qty(l.it.id)}</div>`).join('')+`${freebar(b)}${!b.off&&b.sub>=S().min&&+S().off?`<button class="o" style="width:100%" onclick="code=S().coupon.toUpperCase();draw();toast('Coupon applied')">Apply ${h(S().coupon)} and save ₹${+S().off}</button>`:''}<div class="r"><input id="cp" placeholder="Coupon code" value="${h(code)}"><button onclick="code=$('cp').value.trim().toUpperCase();draw();toast(bill().off?'Coupon applied':'Coupon not applicable')">Apply</button></div><div class="box">${[['Items',b.sub],['Discount',-b.off],['Delivery',b.fee],['GST',b.gst]].map(x=>`<div class="r"><span>${x[0]}</span><span>₹${x[1]}</span></div>`).join('')}<div class="r"><b>Total</b><b>₹${b.total}</b></div></div>${field2('input','nm','Your name')}${field2('input','ph','10-digit mobile','tel')}<div class="chips">${['Home','Work','Other'].map(k=>`<button class="${((D.me||{}).lbl||'Home')==k?'':'o'}" onclick="addr('${k}')">${k}</button>`).join('')}</div>${field2('textarea','ad','Full delivery address')}${field2('input','note','Cooking instructions (optional)')}<select id="pay"><option>Cash on Delivery</option>${S().upi?'<option>UPI</option>':''}</select><button style="width:100%" onclick="order()">Place order</button>`},
+orders:()=>head('My orders','Track your orders here')+(mine().map(o=>`<div class="box"><div class="r"><b>#${o.id}</b><b style="color:var(--p)">${o.st}</b></div><div class="mu">${h(o.items)}</div><div>₹${o.total}, ${o.pay}</div>${o.otp&&!['Delivered','Cancelled'].includes(o.st)?`<p>Delivery OTP: <b>${o.otp}</b></p>`:''}${o.st=='Cancelled'?'':`<div class="steps">${[['Placed','✅ Placed'],['Preparing','👨‍🍳 Preparing'],['Out for delivery','🛵 On the way'],['Delivered','🏠 Delivered']].map((s,k,a)=>{const at=a.findIndex(x=>x[0]==(o.st=='Ready'?'Preparing':o.st));return`<span class="${k<=at?'done':''} ${k==at&&at<3?'now':''}">${s[1]}</span>`}).join('')}</div>`}${o.st=='Placed'?`<button class="o" onclick="cancel(this,${o.id})">Cancel order</button> `:''}${o.st=='Delivered'?`<div>${o.stars?'Your rating':'Rate your food'} ${[1,2,3,4,5].map(n=>`<button class="o" aria-label="${n} stars" style="border:0;padding:4px;font-size:22px" onclick="rate(${o.id},${n})">${n<=(o.stars||0)?'★':'☆'}</button>`).join('')}</div>`:''}${o.cart?`<button class="o" onclick="again(${o.id})">Reorder</button> `:''}${o.pay=='UPI'&&S().upi?`<p>UPI ID: <b>${h(S().upi)}</b></p><a class="btn" href="upi://pay?pa=${encodeURIComponent(S().upi)}&pn=${encodeURIComponent(S().name)}&am=${o.total}&cu=INR">Pay with UPI</a> `:''}${S().phone?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/91${h(S().phone)}?text=${encodeURIComponent(`Order #${o.id}\n${o.items}\nTotal ₹${o.total} (${o.pay})\n${o.name}, ${o.ph}\n${o.ad}`)}">Send on WhatsApp</a>`:''}</div>`).join('')||'<p class="box">No orders yet.</p>'),
+admin:()=>{if(!auth)return head('Admin','Enter your PIN')+`<input id="pin" type="password" inputmode="numeric" placeholder="Demo PIN: 1234"><button onclick="if($('pin').value==S().pin){auth=true;draw()}else toast('Wrong PIN')">Login</button>`;
+return head('Admin panel',D.orders.length+' orders, ₹'+D.orders.filter(o=>o.st=='Delivered').reduce((a,o)=>a+o.total,0)+' delivered sales')+`<div class="chips">${['orders','restaurants','menu','settings'].map(t=>`<button class="${t==tab?'':'o'}" onclick="tab='${t}';draw()">${t}</button>`).join('')}<button class="o" onclick="auth=false;draw()">Logout</button></div>`+(tab=='orders'?report():'')+A[tab]()}};
+const field=(l,v,fn)=>`<label class="mu">${l}<input value="${h(v??'')}" onchange="${fn}"></label>`;
+const A={
+orders:()=>D.orders.map((o,k)=>`<div class="box"><b>#${o.id}, ₹${o.total}, ${o.pay}</b><div>${h(o.name)}, ${h(o.ph)}</div><div class="mu">${h(o.ad)}<br>${h(o.items)}</div><select onchange="D.orders[${k}].st=this.value;save();draw()">${['Placed','Preparing','Ready','Out for delivery','Delivered','Cancelled'].map(s=>`<option ${s==o.st?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')||'<p class="box">No orders received yet.</p>',
+restaurants:()=>`<div class="box"><h2>Add restaurant</h2>${inp('rn','Restaurant name')}${inp('rc','Category, e.g. Chinese')}${inp('re','Emoji icon')}${inp('rt','Delivery time (minutes)','number')}${inp('rr','Rating (1 to 5)','number')}${file}<button onclick="addRest()">Add restaurant</button></div>`+D.rest.map((r,k)=>`<div class="box">${[['n','Name'],['e','Emoji'],['c','Category'],['t','Delivery minutes'],['r','Rating'],['pin','Restaurant login PIN (default 1111)']].map(f=>field(f[1],r[f[0]],`edit('rest',${k},'${f[0]}',this.value)`)).join('')}<label class="mu">Change photo<input type="file" accept="image/*" onchange="pic(this.files[0],x=>edit('rest',${k},'img',x))"></label><button class="o" onclick="del(this,'rest',${r.id})">Delete</button></div>`).join(''),
+menu:()=>`<select onchange="rid=+this.value;draw()">${D.rest.map(r=>`<option value="${r.id}" ${r.id==rid?'selected':''}>${h(r.n)}</option>`).join('')}</select><div class="box"><h2>Add dish</h2>${inp('dn','Dish name')}${inp('dp','Price in ₹','number')}${inp('dd','Short description')}<select id="dv" aria-label="Food type"><option value="1">Veg</option><option value="0">Non-veg</option></select>${file}<button onclick="addDish()">Add dish</button></div>`+D.items.map((i,k)=>i.rid!=rid?'':`<div class="box">${field('Name',i.n,`edit('items',${k},'n',this.value)`)}${field('Price ₹',i.p,`edit('items',${k},'p',this.value)`)}<select onchange="edit('items',${k},'v',this.value)"><option value="1">Veg</option><option value="0" ${i.v?'':'selected'}>Non-veg</option></select><label class="mu">Change photo<input type="file" accept="image/*" onchange="pic(this.files[0],x=>edit('items',${k},'img',x))"></label><button class="o" onclick="del(this,'items',${i.id})">Delete</button></div>`).join(''),
+settings:()=>[['name','App name'],['area','Delivery area'],['tag','Tagline'],['banner','Offer banner'],['fee','Delivery charge ₹'],['free','Free delivery above ₹'],['gst','GST %'],['coupon','Coupon code'],['off','Coupon discount ₹'],['min','Coupon minimum order ₹'],['upi','UPI ID'],['phone','WhatsApp number (10 digits)'],['pin','Admin PIN'],['dpin','Delivery PIN (default 2222)'],['comm','Commission %']].map(f=>field(f[1],S()[f[0]],`conf('${f[0]}',this.value)`)).join('')+`<label class="mu">Order characters<select onchange="conf('gang',this.value)">${[['first','First order only'],['every','Every order'],['off','Off']].map(x=>`<option value="${x[0]}" ${(S().gang||'first')==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><label class="mu">Theme color<input type="color" value="${S().color}" onchange="conf('color',this.value)"></label><label class="mu">Accept orders<select onchange="conf('open',this.value)"><option value="yes">Open</option><option value="no" ${S().open=='no'?'selected':''}>Closed</option></select></label><button class="o" onclick="if(this.dataset.ok){D=JSON.parse(JSON.stringify(DEF));save();draw()}else{this.dataset.ok=1;this.textContent='Sure? Tap again'}">Reset everything</button>`};
+let shop=0,rider='';
+const find=id=>D.orders.find(o=>o.id==id);
+function setSt(id,st){find(id).st=st;save();draw()}
+function stock(id){const i=D.items.find(i=>i.id==id);i.out=!i.out;save();draw()}
+function shopIn(){const r=D.rest.find(x=>x.id==$('sr').value);if(r&&$('sp').value==(r.pin||'1111')){shop=r.id;draw()}else toast('Wrong PIN')}
+function rideIn(){const n=$('dnm').value.trim();if(!n||$('dpn').value!=(S().dpin||'2222'))return toast('Enter your name and the correct PIN');rider=n;draw()}
+function pick(id){find(id).by=rider;setSt(id,'Out for delivery')}
+function deliver(id){const o=find(id);if(o.otp&&$('otp'+id).value!=o.otp)return toast('Wrong OTP');setSt(id,'Delivered')}
+V.staff=()=>head('Partner login','Choose your role')+[['shop','🍳 Restaurant','Accept and prepare orders'],['ride','🛵 Delivery partner','Pick up and deliver orders'],['admin','⚙️ Admin','Manage the whole app']].map(x=>`<div class="box" role="button" tabindex="0" onclick="go('${x[0]}')"><b>${x[1]}</b><div class="mu">${x[2]}</div></div>`).join('');
+V.shop=()=>{const r=D.rest.find(x=>x.id==shop);if(!r)return head('Restaurant login','Demo PIN: 1111')+`<select id="sr" aria-label="Restaurant">${D.rest.map(r=>`<option value="${r.id}">${h(r.n)}</option>`).join('')}</select>${inp('sp','PIN','password')}<button onclick="shopIn()">Log in</button>`;
+const a=D.orders.filter(o=>o.rid==shop&&['Placed','Preparing','Ready'].includes(o.st));
+return head(r.n,a.filter(o=>o.st=='Placed').length+' new orders')+`<button class="o" onclick="shop=0;draw()">Log out</button><h2>Live orders</h2>`+(a.map(o=>`<div class="box"><div class="r"><b>#${o.id}</b><b>${o.st}</b></div><p>${h(o.items)}</p><div class="mu">${h(o.name)}, ₹${o.total}, ${o.pay}</div>${o.st=='Placed'?`<button onclick="setSt(${o.id},'Preparing')">Accept</button> <button class="o" onclick="setSt(${o.id},'Cancelled')">Reject</button>`:o.st=='Preparing'?`<button onclick="setSt(${o.id},'Ready')">Food is ready</button>`:'<b>Waiting for delivery partner</b>'}</div>`).join('')||'<p class="box">No orders right now.</p>')+'<h2>Dish stock</h2>'+D.items.filter(i=>i.rid==shop).map(i=>`<div class="box r"><span>${h(i.n)}</span><button class="${i.out?'o':''}" onclick="stock(${i.id})">${i.out?'Out of stock':'Available'}</button></div>`).join('')};
+V.ride=()=>{if(!rider)return head('Delivery login','Demo PIN: 2222')+inp('dnm','Your name')+inp('dpn','PIN','password')+'<button onclick="rideIn()">Log in</button>';
+const a=D.orders.filter(o=>o.st=='Ready'||(o.st=='Out for delivery'&&(!o.by||o.by==rider)));
+return head('Hi '+rider,D.orders.filter(o=>o.st=='Delivered'&&o.by==rider).length+' deliveries, cash collected ₹'+D.orders.filter(o=>o.st=='Delivered'&&o.by==rider&&o.pay!='UPI').reduce((n,o)=>n+o.total,0))+`<button class="o" onclick="rider='';draw()">Log out</button>`+(a.map(o=>`<div class="box"><b>#${o.id}</b><p>Pick up: <b>${h((D.rest.find(r=>r.id==o.rid)||{}).n||'Restaurant')}</b><br>Drop: <b>${h(o.name)}</b>, ${h(o.ad)}</p><p>${o.pay=='UPI'?'UPI order: confirm payment first':'Collect ₹'+o.total+' cash'}</p><a class="btn" href="tel:${h(o.ph)}">Call</a> <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.ad)}">Map</a> ${o.st=='Ready'?`<button onclick="pick(${o.id})">Picked up</button>`:`<input id="otp${o.id}" inputmode="numeric" placeholder="Customer OTP" aria-label="Customer OTP"><button onclick="deliver(${o.id})">Mark delivered</button>`}</div>`).join('')||'<p class="box">No pickups right now.</p>')};
+const NUM=['t','r','p','v','fee','free','gst','off','min'];
+const val=(k,v)=>NUM.includes(k)?Math.max(0,+v||0):v.trim();
+function again(id){D.cart={...D.orders.find(o=>o.id==id).cart};save();go('cart')}
+function edit(c,i,k,v){D[c][i][k]=val(k,v);save();draw()}
+function conf(k,v){S()[k]=val(k,v);save();draw();toast('Saved')}
+function del(b,c,id){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Delete? Tap again';return}D[c]=D[c].filter(x=>x.id!=id);if(c=='rest')D.items=D.items.filter(i=>i.rid!=id);save();draw()}
+function order(){const [name,ph,ad,pay]=['nm','ph','ad','pay'].map(i=>$(i).value.trim());
+if(S().open!='yes')return toast('We are not taking orders right now');if(new Set(lines().map(l=>l.it.rid)).size>1||lines().some(l=>l.it.out))return toast('Please review your cart: one restaurant, available dishes only');
+if(!name||!/^\d{10}$/.test(ph)||!ad)return toast('Enter name, 10-digit mobile and address');
+D.orders.unshift({id:Date.now()%1000000,name,ph,ad,pay,st:'Placed',total:bill().total,u:D.user||'',at:Date.now(),cart:{...D.cart},rid:lines()[0].it.rid,otp:1000+(Math.random()*9000|0),items:lines().map(l=>l.qt+'× '+l.it.n).join(', ')+((D.me||{}).note?'. Note: '+D.me.note:'')});D.cart={};code='';if(D.me)D.me.note='';save();go('orders');placed()}
+function draw(){img='';const sl=document.querySelector('.rail')?.scrollLeft;setTimeout(()=>{const x=document.querySelector('.rail');if(x&&sl)x.scrollLeft=sl});document.documentElement.style.setProperty('--p',S().color);if(!D.rest.some(r=>r.id==rid))rid=D.rest[0]?.id||0;$('app').innerHTML=V[view]();fx();const n=lines().reduce((a,l)=>a+l.qt,0);$('bar').innerHTML=n&&(view=='home'||view=='menu')?`<button onclick="go('cart')">🛒 ${n} item, ₹${bill().sub}. View cart</button>`:'';$('nav').innerHTML=[].map(x=>`<button class="${view==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')}
+$('sn').textContent=S().name;$('st').textContent=S().tag;if(!D.user&&view=='home')showLogin();try{history.replaceState({v:view},'')}catch(e){}
+addEventListener('popstate',e=>{if(!e.state)return;clearInterval(gt);$('pop').innerHTML='';go(e.state.v,e.state.r,1)});
+addEventListener('storage',e=>{if(e.key!=KEY||!e.newValue)return;const c=()=>D.orders.filter(o=>o.rid==shop&&o.st=='Placed').length,was=c();D=JSON.parse(e.newValue);if(c()>was){ring();toast('New order received')}if(['orders','shop','ride'].includes(view)||(view=='admin'&&tab=='orders'))draw()});
+draw();setTimeout(()=>$('splash').remove(),2700);
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>
